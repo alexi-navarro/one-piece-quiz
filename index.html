@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz One Piece: ¿cuánto sabes del anime?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky1:#5ec3f0; --sky2:#bfeaff; --sea1:#1b7fc4; --sea2:#0d4f8f; --sea3:#08365f;
+    --paper:#f1dfb0; --paper2:#e6cf94; --ink:#3a2410; --muted:#7a5f3a;
+    --wood:#8a5a2b; --wood2:#6d4420; --gold:#e8b32c; --red:#c0392b; --green:#2f8a54;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; min-height:100vh; font-family:Lora,Georgia,serif; color:var(--ink);
+    background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 38%,#e9f8ff 52%,var(--sea1) 52.1%,var(--sea2) 80%,var(--sea3) 100%);
+    background-attachment:fixed;
+    overflow-x:hidden; position:relative;
+  }
+
+  /* ---------- fondo decorativo ---------- */
+  .sun{position:fixed; top:34px; right:7%; width:110px; height:110px; border-radius:50%;
+    background:radial-gradient(circle,#fff6c2 0 35%,#ffd95a 60%,rgba(255,217,90,0) 72%); animation:pulse 6s ease-in-out infinite; z-index:0}
+  @keyframes pulse{50%{transform:scale(1.08); opacity:.9}}
+  .cloud{position:fixed; z-index:0; opacity:.95; animation:drift linear infinite}
+  .cloud svg{display:block}
+  .c1{top:70px; left:-200px; animation-duration:70s}
+  .c2{top:150px; left:-260px; animation-duration:95s; animation-delay:-30s; transform:scale(.7)}
+  .c3{top:28px; left:-220px; animation-duration:120s; animation-delay:-70s; transform:scale(.5)}
+  @keyframes drift{to{translate:calc(100vw + 500px) 0}}
+  .gull{position:fixed; z-index:0; top:120px; left:-60px; animation:fly 38s linear infinite}
+  @keyframes fly{to{translate:calc(100vw + 160px) -40px}}
+  .sea{position:fixed; left:0; right:0; bottom:0; height:46vh; z-index:0; pointer-events:none}
+  .wave{position:absolute; left:0; width:200%; bottom:0}
+  .w1{animation:slide 14s linear infinite; opacity:.55; bottom:34%}
+  .w2{animation:slide 10s linear infinite reverse; opacity:.7; bottom:18%}
+  .w3{animation:slide 7s linear infinite; bottom:0}
+  @keyframes slide{to{transform:translateX(-50%)}}
+  .ship{position:fixed; z-index:0; bottom:calc(46vh - 18px); left:-220px; animation:sail 55s linear infinite}
+  .ship .bob{animation:bob 3.2s ease-in-out infinite}
+  @keyframes sail{to{translate:calc(100vw + 440px) 0}}
+  @keyframes bob{50%{transform:translateY(5px) rotate(-1.5deg)}}
+
+  /* ---------- layout ---------- */
+  .wrap{position:relative; z-index:2; max-width:740px; margin:0 auto; padding:22px 16px 70px}
+  header{text-align:center; margin-bottom:16px}
+  .compass{width:74px; height:74px; margin:0 auto -6px; animation:spin 40s linear infinite; filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  h1{
+    font-family:"Pirata One",Georgia,serif; font-weight:400; margin:0; line-height:1;
+    font-size:clamp(2.8rem,10vw,4.6rem); color:var(--gold); letter-spacing:.05em;
+    -webkit-text-stroke:2px #7a2c10; paint-order:stroke fill;
+    text-shadow:0 4px 0 #7a2c10, 0 8px 14px rgba(0,0,0,.35);
+  }
+  .sub{display:inline-block; margin-top:14px; background:var(--wood); color:#fbe9c0; padding:6px 18px;
+    border-radius:6px; border:2px solid var(--wood2); font-size:.95rem; box-shadow:0 3px 0 var(--wood2)}
+
+  /* ---------- ruta del barco (progreso) ---------- */
+  .route{position:relative; height:46px; margin:20px 6px 14px}
+  .route .line{position:absolute; left:26px; right:30px; top:30px; border-top:4px dashed rgba(58,36,16,.55)}
+  .route .boat{position:absolute; top:6px; left:0; width:38px; transition:left .5s cubic-bezier(.3,1.3,.5,1)}
+  .route .isle{position:absolute; right:0; top:2px; width:42px}
+  .route .stop{position:absolute; top:26px; width:12px; height:12px; border-radius:50%; background:var(--paper); border:3px solid var(--wood2)}
+
+  /* ---------- tarjeta pergamino ---------- */
+  .card{
+    position:relative; padding:30px 26px 26px; border-radius:6px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='120' viewBox='0 0 200 120'%3E%3Cpath d='M10 100C50 20 90 110 130 60S180 40 190 30' fill='none' stroke='%237a5a30' stroke-opacity='.25' stroke-width='3' stroke-dasharray='6 7'/%3E%3Cpath d='M176 14l20 20M196 14l-20 20' stroke='%23b8322a' stroke-opacity='.4' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px bottom 10px / 160px auto,
+      radial-gradient(circle at 12% 18%,rgba(160,110,40,.18),transparent 22%),
+      radial-gradient(circle at 88% 82%,rgba(160,110,40,.2),transparent 26%),
+      linear-gradient(135deg,var(--paper),var(--paper2));
+    border:5px double var(--wood);
+    box-shadow:0 0 0 4px var(--wood2), 0 18px 40px rgba(0,0,0,.4);
+  }
+  .card::before,.card::after{ /* clavos */
+    content:""; position:absolute; width:12px; height:12px; border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#e9c36a,#8a5a2b); box-shadow:0 1px 2px rgba(0,0,0,.5);
+  }
+  .card::before{top:8px; left:8px} .card::after{top:8px; right:8px}
+  .meta{display:flex; justify-content:space-between; align-items:center; font-size:.85rem; color:var(--muted); margin-bottom:14px}
+  .tag{font-weight:700; text-transform:uppercase; letter-spacing:.08em; padding:3px 10px; border-radius:99px; color:#fff; font-size:.75rem}
+  .tag.facil{background:var(--green)} .tag.media{background:#c98a12} .tag.dificil{background:var(--red)}
+  h2{font-size:1.32rem; line-height:1.35; margin:0 0 18px}
+
+  .opts{display:grid; gap:10px}
+  .opt{
+    position:relative; text-align:left; font:inherit; font-weight:600; color:#fdf0cf; cursor:pointer;
+    background:
+      repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 9px),
+      linear-gradient(180deg,#a56d36,var(--wood));
+    border:2px solid var(--wood2); border-radius:8px; padding:12px 16px 12px 44px;
+    box-shadow:0 4px 0 var(--wood2); transition:transform .08s, box-shadow .08s, filter .15s;
+  }
+  .opt .k{position:absolute; left:12px; top:50%; translate:0 -50%; width:24px; height:24px; border-radius:50%;
+    background:#fbe9c0; color:var(--wood2); display:grid; place-items:center; font-family:"Pirata One",serif; font-size:1rem}
+  .opt:hover:not([disabled]){filter:brightness(1.12); transform:translateY(-2px); box-shadow:0 6px 0 var(--wood2)}
+  .opt:active:not([disabled]){transform:translateY(3px); box-shadow:0 1px 0 var(--wood2)}
+  .opt:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+  .opt[disabled]{cursor:default}
+  .opt.ok{background:linear-gradient(180deg,#3fa86a,var(--green)); border-color:#1d5d37; box-shadow:0 4px 0 #1d5d37; animation:pop .4s}
+  .opt.bad{background:linear-gradient(180deg,#d8574a,var(--red)); border-color:#7d2018; box-shadow:0 4px 0 #7d2018; animation:shake .4s}
+  .opt.dim{filter:grayscale(.6) brightness(.85); opacity:.7}
+  @keyframes pop{40%{transform:scale(1.03)}}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+  .why{margin-top:16px; padding:12px 14px; border-left:5px solid var(--gold); background:rgba(255,248,220,.75);
+    border-radius:0 8px 8px 0; font-size:.95rem; display:none}
+  .why.show{display:block; animation:rise .3s}
+  .why b{display:block; margin-bottom:2px; font-family:"Pirata One",serif; font-weight:400; font-size:1.25rem; letter-spacing:.03em}
+  @keyframes rise{from{opacity:0; transform:translateY(6px)}}
+  .actions{margin-top:18px; display:flex; justify-content:flex-end}
+  .btn{
+    font:inherit; font-weight:700; cursor:pointer; border:2px solid #7d2018; border-radius:10px;
+    padding:11px 26px; color:#fff; letter-spacing:.03em; background:linear-gradient(180deg,#e0574a,var(--red));
+    box-shadow:0 4px 0 #7d2018; transition:transform .08s, box-shadow .08s;
+  }
+  .btn:hover{filter:brightness(1.08)} .btn:active{transform:translateY(3px); box-shadow:0 1px 0 #7d2018}
+  .btn:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+  .btn[hidden]{display:none}
+
+  /* ---------- cartel de BUSCADO ---------- */
+  .wanted{text-align:center; padding:6px 4px 0}
+  .wanted .big{font-family:"Pirata One",serif; font-size:clamp(2.6rem,11vw,4rem); letter-spacing:.12em; line-height:1; color:var(--ink)}
+  .wanted .frame{margin:10px auto; width:min(230px,70%); aspect-ratio:1; border:4px solid var(--ink); background:rgba(120,80,30,.14);
+    display:grid; place-items:center; box-shadow:inset 0 0 18px rgba(90,55,15,.35)}
+  .wanted .rank{font-family:"Pirata One",serif; font-size:1.7rem; margin:4px 0 0; color:var(--red)}
+  .wanted .msg{margin:4px 0 12px; color:var(--muted)}
+  .wanted .bounty{font-family:"Pirata One",serif; font-size:clamp(1.8rem,8vw,2.6rem); letter-spacing:.04em}
+  .wanted .bounty small{font-size:.5em; letter-spacing:.2em; display:block; color:var(--muted)}
+  .wanted .score{font-size:.9rem; color:var(--muted); margin:2px 0 14px}
+  .review{display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:0 0 20px}
+  .dot{width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-size:.8rem; font-weight:700; color:#fff; border:2px solid rgba(0,0,0,.25)}
+  .dot.ok{background:var(--green)} .dot.bad{background:var(--red)}
+  footer{text-align:center; color:#fff; opacity:.85; font-size:.8rem; margin-top:16px; text-shadow:0 1px 2px rgba(0,0,0,.5)}
+
+  /* ---------- tipos de reto ---------- */
+  .ttype{font-size:.75rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:3px 10px; border-radius:99px;
+    background:var(--wood); color:#fbe9c0; margin-right:6px}
+  .how{margin:-8px 0 14px; font-size:.9rem; color:var(--muted); font-style:italic}
+  .tfgrid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .tfgrid .opt{text-align:center; padding:16px 12px; font-size:1.1rem}
+  .opt.sel{border-color:var(--gold); box-shadow:0 4px 0 var(--wood2), 0 0 0 3px var(--gold); filter:brightness(1.15)}
+  .opt.miss{outline:3px dashed var(--green); outline-offset:2px}
+  .txt{
+    width:100%; font:inherit; font-size:1.1rem; padding:13px 14px; border-radius:8px; color:var(--ink);
+    background:#fffaf0; border:3px solid var(--wood); box-shadow:inset 0 2px 5px rgba(90,55,15,.25);
+  }
+  .txt:focus{outline:3px solid var(--gold); outline-offset:2px}
+  .txt.ok{border-color:var(--green); background:#e2f3e8} .txt.bad{border-color:var(--red); background:#f9e0dc}
+  .hinttxt{margin-top:10px; font-size:.9rem; color:var(--muted); min-height:1.3em}
+  .ord{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+  .ord li, .mrow{
+    display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:8px; font-weight:600;
+    background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 9px),linear-gradient(180deg,#a56d36,var(--wood));
+    color:#fdf0cf; border:2px solid var(--wood2); box-shadow:0 4px 0 var(--wood2);
+  }
+  .ord li .n{width:26px; height:26px; flex:none; border-radius:50%; background:#fbe9c0; color:var(--wood2); display:grid; place-items:center; font-family:"Pirata One",serif}
+  .ord li .t{flex:1}
+  .mv{display:flex; gap:6px}
+  .mv button{width:34px; height:34px; border-radius:8px; border:2px solid var(--wood2); background:#fbe9c0; color:var(--wood2); font-size:.9rem; cursor:pointer}
+  .mv button:hover:not([disabled]){background:#fff3d2} .mv button:focus-visible{outline:3px solid var(--gold)}
+  .mv button[disabled]{opacity:.35; cursor:default}
+  .ord li.ok,.mrow.ok{background:linear-gradient(180deg,#3fa86a,var(--green)); border-color:#1d5d37; box-shadow:0 4px 0 #1d5d37}
+  .ord li.bad,.mrow.bad{background:linear-gradient(180deg,#d8574a,var(--red)); border-color:#7d2018; box-shadow:0 4px 0 #7d2018}
+  .mrows{display:grid; gap:10px}
+  .mrow .l{flex:1}
+  .mrow select{font:inherit; font-weight:600; padding:8px 10px; border-radius:8px; border:2px solid var(--wood2); background:#fffaf0; color:var(--ink); max-width:55%}
+  .mrow select:focus-visible{outline:3px solid var(--gold)}
+  .btn.ghost{background:transparent; color:var(--wood2); border-color:var(--wood2); box-shadow:none; margin-right:10px}
+  .actions{gap:0}
+  @media (max-width:480px){ .mrow{flex-wrap:wrap} .mrow select{max-width:100%; width:100%} }
+
+  /* ---------- nuevos tipos ---------- */
+  .clue{font-size:clamp(2.4rem,12vw,3.6rem); text-align:center; letter-spacing:.15em; margin:0 0 14px; padding:8px 0;
+    background:rgba(255,248,220,.6); border:3px dashed var(--wood); border-radius:10px}
+  .seg{display:flex; flex-wrap:wrap; gap:6px}
+  .seg button{font:inherit; font-weight:700; font-size:.85rem; padding:7px 12px; border-radius:99px; cursor:pointer;
+    border:2px solid var(--wood2); background:#fbe9c0; color:var(--wood2)}
+  .seg button:hover:not([disabled]){background:#fff3d2}
+  .seg button:focus-visible{outline:3px solid var(--gold)}
+  .seg button.sel{background:var(--gold); border-color:#9a6a0b; color:#3a2410}
+  .seg button[disabled]{cursor:default}
+  .mrow.ok .seg button:not(.sel),.mrow.bad .seg button:not(.sel){opacity:.5}
+  .sl{padding:6px 4px 0}
+  .slval{font-family:"Pirata One",serif; font-size:3.4rem; text-align:center; line-height:1; margin-bottom:8px}
+  .slval.ok{color:var(--green)} .slval.bad{color:var(--red)}
+  .sl input[type=range]{width:100%; accent-color:var(--red); height:34px}
+  .slends{display:flex; justify-content:space-between; font-size:.85rem; color:var(--muted)}
+  .cloze{font-size:1.2rem; line-height:2.4; margin:0}
+  .gap{font:inherit; font-weight:700; font-size:1rem; padding:6px 8px; margin:0 3px; border-radius:8px; max-width:100%;
+    border:2px solid var(--wood2); background:#fffaf0; color:var(--ink)}
+  .gap:focus-visible{outline:3px solid var(--gold)}
+  .gap.ok{border-color:var(--green); background:#e2f3e8} .gap.bad{border-color:var(--red); background:#f9e0dc}
+  .slots,.pool{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; min-height:58px; padding:10px; border-radius:10px}
+  .slots{background:rgba(255,248,220,.6); border:3px dashed var(--wood); margin-bottom:14px}
+  .slots.ok{border-color:var(--green); background:#e2f3e8} .slots.bad{border-color:var(--red); background:#f9e0dc}
+  .tile{width:46px; height:50px; font-family:"Pirata One",serif; font-size:1.7rem; cursor:pointer; color:#fdf0cf;
+    border:2px solid var(--wood2); border-radius:8px; box-shadow:0 4px 0 var(--wood2);
+    background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 9px),linear-gradient(180deg,#a56d36,var(--wood))}
+  .tile:hover:not([disabled]){filter:brightness(1.12); transform:translateY(-2px)}
+  .tile:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+  .tile[disabled]{cursor:default}
+  .timer{height:12px; background:#e0cd9d; border-radius:99px; overflow:hidden; margin-bottom:14px; border:2px solid var(--wood2)}
+  .timer i{display:block; height:100%; width:100%; background:linear-gradient(90deg,var(--green),#7bc47f)}
+  .timer i.low{background:linear-gradient(90deg,var(--red),#e8776b)}
+  .btn[disabled]{opacity:.5; cursor:not-allowed}
+
+  .pname{font-family:"Pirata One",serif; font-size:clamp(1.7rem,8vw,2.6rem); letter-spacing:.06em; text-transform:uppercase;
+    color:var(--red); margin-top:6px; line-height:1.1; overflow-wrap:anywhere}
+  .vm{font-size:.8rem; letter-spacing:.3em; color:var(--muted); font-weight:700}
+  .wanted .btn.ghost{margin-bottom:8px}
+
+  /* ---------- más decoración ---------- */
+  .redline{position:fixed; left:0; right:0; bottom:47.4vh; height:46px; z-index:0; pointer-events:none; opacity:.9}
+  .lighthouse{position:fixed; left:5%; bottom:calc(47.4vh + 4px); z-index:0; pointer-events:none}
+  .lighthouse svg{display:block}
+  .lighthouse .beam{position:absolute; left:50%; top:10px; width:110px; height:14px; margin-left:4px; transform-origin:0 50%;
+    background:linear-gradient(90deg,rgba(255,240,150,.8),rgba(255,240,150,0)); animation:beam 6s ease-in-out infinite; border-radius:0 99px 99px 0}
+  @keyframes beam{0%,100%{opacity:.2; transform:scaleX(.5)} 50%{opacity:.9; transform:scaleX(1)}}
+  .seaking{position:absolute; right:9%; bottom:26%; animation:peek 24s ease-in-out infinite}
+  @keyframes peek{0%,58%{transform:translateY(140%)} 66%,80%{transform:translateY(6%) rotate(-3deg)} 88%,100%{transform:translateY(140%)}}
+  .bottle{position:absolute; bottom:6%; left:-60px; animation:bdrift 90s linear infinite}
+  .bottle svg{display:block; animation:bbob 3s ease-in-out infinite; transform-origin:50% 80%}
+  @keyframes bdrift{to{translate:calc(100vw + 120px) 0}}
+  @keyframes bbob{50%{transform:translateY(5px) rotate(14deg)}}
+  .titlerow{display:flex; justify-content:center; align-items:center; gap:14px}
+  .anchor{width:clamp(28px,7vw,44px); height:auto; flex:none; filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+  .buoy{position:absolute; top:12px; width:14px; animation:buoy 3s ease-in-out infinite}
+  .buoy:nth-of-type(2){animation-delay:-1s} .buoy:nth-of-type(3){animation-delay:-2s}
+  @keyframes buoy{50%{transform:translateY(3px) rotate(6deg)}}
+  .rope{position:relative; padding:10px; border-radius:12px;
+    background:repeating-linear-gradient(45deg,#d2b377 0 6px,#a98650 6px 12px);
+    box-shadow:0 18px 40px rgba(0,0,0,.4), inset 0 0 0 2px rgba(0,0,0,.18)}
+  .rope .card{box-shadow:0 0 0 3px var(--wood2)}
+  .wheel{position:absolute; width:clamp(44px,11vw,62px); height:auto; z-index:3; filter:drop-shadow(0 3px 2px rgba(0,0,0,.4)); animation:spin 70s linear infinite}
+  .w-a{top:-22px; left:-14px} .w-b{bottom:-22px; right:-14px; animation-direction:reverse}
+  .coin{display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; margin-right:7px; vertical-align:middle;
+    background:radial-gradient(circle at 35% 30%,#ffe08a,#e8b32c 60%,#a8741a); color:#5a3a10; font-weight:700; font-size:.72rem; border:1px solid #8a5a0e}
+  .chest{display:block; margin:6px auto 2px; width:130px; height:auto; filter:drop-shadow(0 4px 3px rgba(0,0,0,.3))}
+
+  .spoiler{margin:26px 0 0; padding-top:14px; border-top:2px dashed var(--wood); text-align:center;
+    color:var(--red); font-weight:700; font-size:clamp(1.15rem,4.6vw,1.5rem); letter-spacing:.04em; line-height:1.4}
+
+  footer.credit{font-family:"Pirata One",Georgia,serif; font-size:1.5rem; letter-spacing:.08em; opacity:1; margin-top:22px}
+
+
+
+  .arcname{display:inline-block; margin:-4px 0 10px; font-size:.8rem; font-weight:700; color:var(--wood2); background:rgba(138,90,43,.15);
+    border:1px solid var(--wood); border-radius:99px; padding:2px 10px}
+  .rarc{font-size:.8rem; font-weight:700; color:var(--wood2); margin-bottom:4px}
+
+  .arcbtns{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px}
+  .arcbtns .btn.ghost{margin-right:0; padding:8px 14px; font-size:.9rem}
+  .arcgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:8px; max-height:52vh; overflow-y:auto; padding:4px 4px 8px}
+  .arcopt{display:flex; align-items:center; gap:8px; padding:9px 10px; border-radius:8px; cursor:pointer; font-weight:600; font-size:.9rem;
+    color:#fdf0cf; border:2px solid var(--wood2); box-shadow:0 3px 0 var(--wood2);
+    background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 9px),linear-gradient(180deg,#a56d36,var(--wood))}
+  .arcopt:has(input:checked){background:linear-gradient(180deg,#f3c85b,var(--gold)); color:#3a2410; border-color:#9a6a0b; box-shadow:0 3px 0 #9a6a0b}
+  .arcopt:has(input:focus-visible){outline:3px solid var(--ink); outline-offset:2px}
+  .arcopt input{width:18px; height:18px; flex:none; accent-color:var(--red)}
+  .arccount{margin:12px 0 0; font-size:.9rem; color:var(--muted); font-style:italic; min-height:1.3em}
+  .actions.spread{justify-content:space-between}
+  .btn[disabled]{opacity:.5; cursor:not-allowed}
+
+  .podium{margin:4px 0 22px}
+  .podium h3{font-family:"Pirata One",serif; font-weight:400; font-size:1.8rem; letter-spacing:.1em; margin:0 0 10px}
+  .pod-row{display:flex; justify-content:center; align-items:flex-end; gap:8px}
+  .pod{flex:1; max-width:150px; display:flex; flex-direction:column; align-items:stretch}
+  .pod .who{min-height:48px; display:flex; flex-direction:column; justify-content:flex-end; padding:0 2px 6px; overflow-wrap:anywhere; font-size:.9rem; line-height:1.2}
+  .pod .who small{color:var(--muted); font-weight:700}
+  .pod .step{border-radius:8px 8px 0 0; border:2px solid var(--wood2); border-bottom:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:6px; gap:2px; color:#3a2410;
+    box-shadow:inset 0 0 14px rgba(255,255,255,.25)}
+  .pod .medal{font-size:1.8rem; line-height:1}
+  .pod .pos{font-family:"Pirata One",serif; font-size:1.5rem}
+  .pod.p1 .step{height:120px; background:linear-gradient(180deg,#ffe38a,#e8b32c)}
+  .pod.p2 .step{height:92px; background:linear-gradient(180deg,#eef1f4,#aeb7c1)}
+  .pod.p3 .step{height:70px; background:linear-gradient(180deg,#e5b48a,#b87a43)}
+  .pod.me .who b{color:var(--red)}
+  .pod.me .step{outline:3px solid var(--red); outline-offset:2px}
+  .podnote{margin:10px 0 4px; font-weight:700; color:var(--wood2)}
+  .linkbtn{background:none; border:0; font:inherit; font-size:.8rem; color:var(--muted); text-decoration:underline; cursor:pointer; padding:4px}
+  .linkbtn:focus-visible{outline:3px solid var(--gold)}
+
+  .rankbtn{position:fixed; top:12px; left:12px; z-index:20; font:inherit; font-weight:700; cursor:pointer; color:#fdf0cf;
+    padding:9px 16px; border-radius:10px; border:2px solid var(--wood2); box-shadow:0 4px 0 var(--wood2), 0 6px 14px rgba(0,0,0,.3);
+    background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 9px),linear-gradient(180deg,#a56d36,var(--wood))}
+  .rankbtn:hover{filter:brightness(1.12)} .rankbtn:active{transform:translateY(3px); box-shadow:0 1px 0 var(--wood2)}
+  .rankbtn:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+  .wrap{padding-top:64px}
+  .modal{position:fixed; inset:0; z-index:50; background:rgba(8,30,55,.65); display:flex; align-items:center; justify-content:center; padding:16px}
+  .modalbox{width:100%; max-width:520px; max-height:86vh; display:flex; flex-direction:column; padding:22px 20px 18px; border-radius:8px;
+    background:linear-gradient(135deg,var(--paper),var(--paper2)); border:5px double var(--wood); box-shadow:0 0 0 4px var(--wood2), 0 20px 50px rgba(0,0,0,.5); animation:rise .25s}
+  .modalbox h3{font-family:"Pirata One",serif; font-weight:400; font-size:2.2rem; letter-spacing:.08em; margin:0 0 6px; text-align:center}
+  .modalnote{margin:0 0 12px; text-align:center; color:var(--muted); font-size:.9rem; font-style:italic}
+  .rklist{list-style:none; margin:0; padding:0 2px 6px; overflow-y:auto; display:grid; gap:8px}
+  .rklist li{display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:8px; border:2px solid var(--wood2); background:rgba(255,248,220,.8)}
+  .rklist li.me{background:#fbe3a0; border-color:var(--red)}
+  .rkpos{width:2.4rem; flex:none; text-align:center; font-family:"Pirata One",serif; font-size:1.4rem}
+  .rkname{flex:1; font-weight:700; overflow-wrap:anywhere}
+  .rkright{flex:none; display:flex; flex-direction:column; align-items:flex-end; line-height:1.25}
+  .rkbounty{font-family:"Pirata One",serif; font-size:1.25rem; color:var(--red); letter-spacing:.03em}
+  .rkscore{font-weight:700; color:var(--wood2); font-size:.8rem; text-align:right}
+  .modalbox .actions{margin-top:14px}
+  .savestatus{margin:0 0 16px; font-size:.9rem; font-weight:700; color:var(--wood2); min-height:1.2em}
+
+  /* ---------- revisión de respuestas ---------- */
+  .dot{cursor:pointer; font:inherit; font-weight:700; font-size:.8rem; transition:transform .1s}
+  .dot:hover{transform:scale(1.12)}
+  .dot:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+  .dot.active{outline:3px solid var(--ink); outline-offset:2px; transform:scale(1.12)}
+  .revhint{margin:-8px 0 12px; font-size:.82rem; color:var(--muted); font-style:italic}
+  .rev{text-align:left; margin:0 0 20px; padding:14px 16px; border-radius:8px; border:2px solid var(--wood);
+    background:rgba(255,248,220,.8); font-size:.95rem; animation:rise .25s}
+  .rev[hidden]{display:none}
+  .rtop{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:10px}
+  .rtop .ttype{margin-right:0}
+  .rres{margin-left:auto; font-weight:700}
+  .rres.ok{color:var(--green)} .rres.bad{color:var(--red)}
+  .rq{font-weight:700; margin-bottom:8px; line-height:1.35}
+  .rclue{font-size:1.8rem; letter-spacing:.12em; margin-bottom:6px}
+  .rline{margin:4px 0; overflow-wrap:anywhere}
+  .gok{color:var(--green); font-weight:700} .gbad{color:var(--red); font-weight:700}
+  .rexp{margin-top:10px; padding-top:8px; border-top:1px dashed var(--wood); color:var(--muted)}
+
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important} }
+</style>
+</head>
+<body>
+
+<!-- fondo -->
+<div class="sun"></div>
+<div class="cloud c1"><svg width="180" height="70" viewBox="0 0 180 70"><g fill="#fff"><ellipse cx="50" cy="48" rx="46" ry="18"/><ellipse cx="95" cy="34" rx="44" ry="26"/><ellipse cx="135" cy="48" rx="40" ry="18"/></g></svg></div>
+<div class="cloud c2"><svg width="180" height="70" viewBox="0 0 180 70"><g fill="#fff"><ellipse cx="50" cy="48" rx="46" ry="18"/><ellipse cx="95" cy="34" rx="44" ry="26"/><ellipse cx="135" cy="48" rx="40" ry="18"/></g></svg></div>
+<div class="cloud c3"><svg width="180" height="70" viewBox="0 0 180 70"><g fill="#fff"><ellipse cx="50" cy="48" rx="46" ry="18"/><ellipse cx="95" cy="34" rx="44" ry="26"/><ellipse cx="135" cy="48" rx="40" ry="18"/></g></svg></div>
+<div class="gull"><svg width="40" height="20" viewBox="0 0 40 20"><path d="M2 12 Q10 0 20 11 Q30 0 38 12" fill="none" stroke="#2a3b4d" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+
+<!-- Línea roja en el horizonte (muralla rocosa genérica) -->
+<div class="redline" aria-hidden="true">
+  <svg viewBox="0 0 1200 60" preserveAspectRatio="none" width="100%" height="100%">
+    <path d="M0 60V38L40 30L80 36L130 14L180 28L230 8L290 30L350 18L410 34L470 12L540 30L610 6L680 28L740 16L800 34L870 10L940 30L1010 18L1080 32L1140 20L1200 34V60Z" fill="#a8412d"/>
+    <path d="M0 60V48L60 42L120 46L190 34L260 44L330 36L420 46L500 34L590 44L680 32L760 44L850 34L950 46L1040 36L1120 44L1200 40V60Z" fill="#c9553a" opacity=".8"/>
+    <path d="M0 60V54H1200V60Z" fill="#f4fbff" opacity=".55"/>
+  </svg>
+</div>
+<!-- Faro lejano -->
+<div class="lighthouse" aria-hidden="true">
+  <svg width="34" height="70" viewBox="0 0 34 70">
+    <path d="M12 66L15 22H19L22 66Z" fill="#f6efe0" stroke="#7a5a30" stroke-width="1.5"/>
+    <path d="M13.2 52H20.8L21.4 58H12.6ZM14.2 36H19.8L20.3 42H13.7Z" fill="#c0392b"/>
+    <rect x="13" y="14" width="8" height="8" fill="#ffe27a" stroke="#7a5a30" stroke-width="1.5"/>
+    <path d="M11 14L17 6L23 14Z" fill="#c0392b" stroke="#7a5a30" stroke-width="1.5"/>
+    <ellipse cx="17" cy="67" rx="16" ry="3" fill="#e8c77a"/>
+  </svg>
+  <i class="beam"></i>
+</div>
+
+<div class="ship"><div class="bob">
+  <svg width="220" height="190" viewBox="0 0 220 190" aria-hidden="true">
+    <!-- mástil -->
+    <rect x="104" y="18" width="6" height="118" fill="#5a3a1c"/>
+    <!-- velas -->
+    <path d="M60 30 Q108 22 156 30 L150 82 Q108 90 66 82 Z" fill="#fffaf0" stroke="#bda980" stroke-width="2"/>
+    <path d="M72 94 Q108 88 144 94 L140 128 Q108 134 76 128 Z" fill="#fffaf0" stroke="#bda980" stroke-width="2"/>
+    <!-- bandera pirata genérica -->
+    <path d="M110 18 L152 12 L146 26 L152 38 L110 32 Z" fill="#23262d"/>
+    <circle cx="127" cy="24" r="4" fill="#f3efe2"/>
+    <!-- casco -->
+    <path d="M24 136 L196 136 Q186 172 150 178 L70 178 Q34 172 24 136 Z" fill="#8a5a2b" stroke="#4d2f14" stroke-width="3"/>
+    <path d="M30 150 L190 150" stroke="#4d2f14" stroke-width="2"/>
+    <circle cx="70" cy="158" r="5" fill="#3b2410"/><circle cx="110" cy="158" r="5" fill="#3b2410"/><circle cx="150" cy="158" r="5" fill="#3b2410"/>
+    <!-- proa con cabeza de carnero decorativa -->
+    <circle cx="204" cy="132" r="14" fill="#f6d36a" stroke="#4d2f14" stroke-width="3"/>
+    <path d="M196 126 q-4 -8 4 -10 M212 126 q4 -8 -4 -10" stroke="#4d2f14" stroke-width="3" fill="none"/>
+  </svg>
+</div></div>
+
+<div class="sea">
+  <svg class="wave w1" viewBox="0 0 1200 120" preserveAspectRatio="none" height="120"><path d="M0 60 Q75 20 150 60 T300 60 T450 60 T600 60 T750 60 T900 60 T1050 60 T1200 60 V120 H0Z" fill="#2a98dd"/></svg>
+  <!-- Monstruo marino genérico asomando entre las olas -->
+  <div class="seaking" aria-hidden="true">
+    <svg width="120" height="160" viewBox="0 0 120 160">
+      <path d="M36 160C34 112 84 112 70 62" fill="none" stroke="#1f6e50" stroke-width="24" stroke-linecap="round"/>
+      <path d="M36 160C34 112 84 112 70 62" fill="none" stroke="#3aa57f" stroke-width="12" stroke-linecap="round" opacity=".55"/>
+      <path d="M50 118L36 112L48 104ZM72 108L86 100L76 92Z" fill="#e8b32c"/>
+      <ellipse cx="68" cy="44" rx="28" ry="19" fill="#2c8f6a" stroke="#1f6e50" stroke-width="3"/>
+      <path d="M48 30L42 8L58 24ZM64 26L62 4L76 24Z" fill="#e8b32c" stroke="#a8741a" stroke-width="1.5"/>
+      <circle cx="80" cy="40" r="6.5" fill="#fff"/><circle cx="82" cy="40" r="3" fill="#222"/>
+      <path d="M54 54Q70 62 90 52" fill="none" stroke="#1f3f33" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <svg class="wave w2" viewBox="0 0 1200 120" preserveAspectRatio="none" height="120"><path d="M0 60 Q75 25 150 60 T300 60 T450 60 T600 60 T750 60 T900 60 T1050 60 T1200 60 V120 H0Z" fill="#1768ad"/></svg>
+  <!-- Botella con mensaje a la deriva -->
+  <div class="bottle" aria-hidden="true">
+    <svg width="34" height="46" viewBox="0 0 34 46">
+      <rect x="13" y="2" width="8" height="8" rx="2" fill="#a56d36" stroke="#4d2f14" stroke-width="1.5"/>
+      <path d="M13 10H21V14Q30 20 30 30V40Q30 44 26 44H8Q4 44 4 40V30Q4 20 13 14Z" fill="#bfe9f5" fill-opacity=".75" stroke="#4d8aa3" stroke-width="2"/>
+      <rect x="12" y="22" width="10" height="16" rx="2" fill="#f1dfb0" stroke="#a8741a" stroke-width="1"/>
+    </svg>
+  </div>
+  <svg class="wave w3" viewBox="0 0 1200 120" preserveAspectRatio="none" height="120"><path d="M0 60 Q75 30 150 60 T300 60 T450 60 T600 60 T750 60 T900 60 T1050 60 T1200 60 V120 H0Z" fill="#0b4378"/></svg>
+</div>
+
+<button type="button" class="rankbtn" id="rankbtn">🏆 Ranking</button>
+
+<div class="wrap">
+  <header>
+    <svg class="compass" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="#f1dfb0" stroke="#6d4420" stroke-width="5"/>
+      <circle cx="50" cy="50" r="38" fill="none" stroke="#6d4420" stroke-width="1.5" stroke-dasharray="2 4"/>
+      <path d="M50 8 L58 50 L50 92 L42 50Z" fill="#c0392b"/>
+      <path d="M8 50 L50 42 L92 50 L50 58Z" fill="#6d4420"/>
+      <circle cx="50" cy="50" r="6" fill="#e8b32c" stroke="#6d4420" stroke-width="2"/>
+    </svg>
+    <div class="titlerow">
+      <svg class="anchor" viewBox="0 0 60 80" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="#7a2c10" stroke-width="11"><circle cx="30" cy="12" r="7"/><path d="M30 19V68M16 32H44M8 52C10 68 22 74 30 74C38 74 50 68 52 52"/></g>
+        <g stroke="#e8b32c" stroke-width="5"><circle cx="30" cy="12" r="7"/><path d="M30 19V68M16 32H44M8 52C10 68 22 74 30 74C38 74 50 68 52 52"/></g></g></svg>
+      <h1>One Piece</h1>
+      <svg class="anchor" viewBox="0 0 60 80" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="#7a2c10" stroke-width="11"><circle cx="30" cy="12" r="7"/><path d="M30 19V68M16 32H44M8 52C10 68 22 74 30 74C38 74 50 68 52 52"/></g>
+        <g stroke="#e8b32c" stroke-width="5"><circle cx="30" cy="12" r="7"/><path d="M30 19V68M16 32H44M8 52C10 68 22 74 30 74C38 74 50 68 52 52"/></g></g></svg>
+    </div>
+    <div class="sub">Quiz del Gran Line · Hasta 50 retos al azar · 12 tipos</div>
+  </header>
+
+  <div class="route" id="route" aria-hidden="true">
+    <div class="line"></div>
+    <svg class="buoy" style="left:26%" viewBox="0 0 14 24"><path d="M7 2V10" stroke="#5a3a1c" stroke-width="2"/><path d="M2 10H12L10 20H4Z" fill="#c0392b" stroke="#7d2018"/><path d="M3 14H11L10.4 17H3.6Z" fill="#fff"/></svg>
+    <svg class="buoy" style="left:50%" viewBox="0 0 14 24"><path d="M7 2V10" stroke="#5a3a1c" stroke-width="2"/><path d="M2 10H12L10 20H4Z" fill="#c0392b" stroke="#7d2018"/><path d="M3 14H11L10.4 17H3.6Z" fill="#fff"/></svg>
+    <svg class="buoy" style="left:74%" viewBox="0 0 14 24"><path d="M7 2V10" stroke="#5a3a1c" stroke-width="2"/><path d="M2 10H12L10 20H4Z" fill="#c0392b" stroke="#7d2018"/><path d="M3 14H11L10.4 17H3.6Z" fill="#fff"/></svg>
+    <svg class="isle" viewBox="0 0 42 40"><ellipse cx="21" cy="34" rx="20" ry="6" fill="#e8c77a"/><path d="M21 34 Q19 20 24 10" stroke="#6d4420" stroke-width="3" fill="none"/><path d="M24 10 Q12 6 6 14 M24 10 Q34 4 40 12 M24 10 Q22 0 14 0 M24 10 Q32 0 38 2" stroke="#2f8a54" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <svg class="boat" id="boat" viewBox="0 0 38 36"><path d="M18 2 V22" stroke="#5a3a1c" stroke-width="2"/><path d="M18 4 Q30 8 28 18 L18 18Z" fill="#fffaf0" stroke="#bda980"/><path d="M4 22 H34 Q30 32 22 33 H16 Q8 32 4 22Z" fill="#8a5a2b" stroke="#4d2f14" stroke-width="1.5"/></svg>
+  </div>
+
+  <div class="rope">
+    <svg class="wheel w-a" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="30" fill="none" stroke="#6d4420" stroke-width="8"/><path d="M50 8V92M8 50H92M20 20L80 80M80 20L20 80" stroke="#6d4420" stroke-width="7" stroke-linecap="round"/><g fill="#8a5a2b" stroke="#4d2f14" stroke-width="2"><circle cx="50" cy="7" r="6"/><circle cx="50" cy="93" r="6"/><circle cx="7" cy="50" r="6"/><circle cx="93" cy="50" r="6"/><circle cx="20" cy="20" r="6"/><circle cx="80" cy="80" r="6"/><circle cx="80" cy="20" r="6"/><circle cx="20" cy="80" r="6"/></g><circle cx="50" cy="50" r="10" fill="#e8b32c" stroke="#6d4420" stroke-width="4"/></svg>
+    <svg class="wheel w-b" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="30" fill="none" stroke="#6d4420" stroke-width="8"/><path d="M50 8V92M8 50H92M20 20L80 80M80 20L20 80" stroke="#6d4420" stroke-width="7" stroke-linecap="round"/><g fill="#8a5a2b" stroke="#4d2f14" stroke-width="2"><circle cx="50" cy="7" r="6"/><circle cx="50" cy="93" r="6"/><circle cx="7" cy="50" r="6"/><circle cx="93" cy="50" r="6"/><circle cx="20" cy="20" r="6"/><circle cx="80" cy="80" r="6"/><circle cx="80" cy="20" r="6"/><circle cx="20" cy="80" r="6"/></g><circle cx="50" cy="50" r="10" fill="#e8b32c" stroke="#6d4420" stroke-width="4"/></svg>
+    <main class="card" id="app" aria-live="polite"></main>
+  </div>
+  <footer class="credit">By: Alexi</footer>
+</div>
+
+<script src="arcs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
